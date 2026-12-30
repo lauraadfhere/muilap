@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUILAP Guard — Charts and analytics</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page">
+    <h1 class="page-title">Charts and analytics</h1>
+    <p class="page-deck">Measured prototype evidence from the latest benchmark snapshot. Real-data replay and injected synthetic faults are never merged.</p>
+    <div class="notice"><strong>Reading the results.</strong> A zero unsafe-allow count in this small prototype dataset is evidence about the tested mechanism only. It is not proof of clinical safety or zero risk.</div>
+    <div class="button-row" style="margin-bottom:20px">
+      <button class="primary" id="refreshSnapshotBtn">Run new benchmark snapshot</button>
+      <a class="button" href="/benchmarks">Open benchmark bench</a>
+      <span id="snapshotMeta" class="help"></span>
+    </div>
+
+    <div class="grid-charts">
+      <section class="chart-box">
+        <h2>Real-data decision distribution</h2>
+        <p>MIMIC-IV demo metformin orders at the real order-time checkpoint.</p>
+        <canvas id="decisionChart"></canvas>
+        <div class="chart-note" id="decisionNote"></div>
+      </section>
+      <section class="chart-box">
+        <h2>Measured gate response time</h2>
+        <p>Local deterministic gate evaluation during real-data replay; excludes database and network.</p>
+        <canvas id="latencyChart"></canvas>
+        <div class="chart-note">Milliseconds, lower is better. The maximum includes first-run variance in the recorded benchmark run.</div>
+      </section>
+      <section class="chart-box">
+        <h2>eGFR movement in real cases</h2>
+        <p>Baseline versus latest measured eGFR at the order checkpoint.</p>
+        <canvas id="egfrChart"></canvas>
+        <div class="chart-note">Points below the diagonal fell; points above it rose. Colour is the gate decision.</div>
+      </section>
+      <section class="chart-box">
+        <h2>Injected fault detection</h2>
+        <p>Controlled faults injected into real-data replay cases.</p>
+        <canvas id="faultChart"></canvas>
+        <div class="chart-note">These are implementation-fidelity tests, not naturally occurring events.</div>
+      </section>
+      <section class="chart-box">
+        <h2>Synthetic fault matrix comparison</h2>
+        <p>noGate and any-change blocking baselines compared with the envelope gate.</p>
+        <canvas id="methodChart"></canvas>
+        <div class="chart-note">Unsafe allows and needless stops across seeded scenarios with fixed expected answers.</div>
+      </section>
+      <section class="chart-box">
+        <h2>Scenario accuracy</h2>
+        <p>Implementation-fidelity accuracy for each synthetic validation family.</p>
+        <canvas id="scenarioChart"></canvas>
+        <div class="chart-note">Expected answers were fixed before the test by the gate specification.</div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/charts.js"></script>
+</body>
+</html>

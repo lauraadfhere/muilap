@@ -1,0 +1,9 @@
+subject_id,hadm_id,order_time,drug,dose_mg,baseline_egfr,latest_egfr_at_order,new_results_before_order,decision,reason,rule_passes_at_order
+10005817,20626031,2132-12-20 08:00:00,MetFORMIN (Glucophage),500.0,83.01,74.04,1,FREEZE,egfr changed too fast,True
+10006580,24159665,2137-08-12 20:00:00,MetFORMIN (Glucophage),850.0,105.32,105.32,0,ALLOW,valid,True
+10009628,25926192,2153-09-21 20:00:00,MetFORMIN (Glucophage),850.0,99.0,99.0,0,ALLOW,valid,True
+10016150,29374560,2142-05-14 16:00:00,MetFORMIN XR (Glucophage XR),1000.0,92.45,92.45,1,FREEZE,history changed,True
+10020306,28778757,2129-10-29 20:00:00,MetFORMIN (Glucophage),1000.0,77.27,77.27,0,ALLOW,valid,True
+10020740,25826145,2150-06-06 20:00:00,MetFORMIN (Glucophage),1000.0,103.87,103.87,0,ALLOW,valid,True
+10022017,22342963,2189-09-11 18:00:00,MetFORMIN (Glucophage),250.0,106.14,98.39,1,FREEZE,egfr changed too fast,True
+10035185,22580999,2120-05-16 20:00:00,MetFORMIN (Glucophage),500.0,54.07,54.07,0,ALLOW,valid,True

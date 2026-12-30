@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUILAP Guard — Data provenance</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page">
+    <h1 class="page-title">Data provenance and validation</h1>
+    <p class="page-deck">Every dataset used or planned by the prototype is listed with its public source, licence, limitations, local file hashes and download controls.</p>
+    <div class="notice"><strong>Data-use boundary.</strong> Downloads remain local. Read each licence, do not attempt re-identification, and never send real patient identifiers to a hosted model.</div>
+
+    <div class="button-row" style="margin-bottom:22px">
+      <button class="primary" id="downloadRequiredBtn">Download and validate required CSVs</button>
+      <button id="downloadZipBtn">Download full MIMIC demo ZIP</button>
+      <button class="quiet" id="reloadDataBtn">Revalidate local files</button>
+      <span id="dataStatus" class="help"></span>
+    </div>
+
+    <section id="datasetCatalog"><p>Loading dataset catalogue…</p></section>
+
+    <section class="panel" style="margin-top:28px">
+      <h2>MIMIC file validation</h2>
+      <p>The required gzip files are checked against PhysioNet’s official <code>SHA256SUMS.txt</code>. The full ZIP is checked with ZIP integrity validation because the checksum file covers the extracted members rather than the outer ZIP object.</p>
+      <div id="validationTable"><p>Loading validation state…</p></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/data.js"></script>
+</body>
+</html>

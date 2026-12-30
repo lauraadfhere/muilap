@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="362" viewBox="0 0 920 362">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="34" font-family="Inter,Arial" font-size="24" font-weight="600" fill="#00324e">Injected validation faults in real replay cases</text>
+<line x1="220" y1="52" x2="220" y2="338" stroke="#111"/>
+<text x="208" y="81" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">altered order</text>
+<rect x="220" y="62" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="80" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+<text x="208" y="127" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">forged permit</text>
+<rect x="220" y="108" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="126" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+<text x="208" y="173" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">replayed permit</text>
+<rect x="220" y="154" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="172" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+<text x="208" y="219" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">expired permit</text>
+<rect x="220" y="200" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="218" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+<text x="208" y="265" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">late result</text>
+<rect x="220" y="246" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="264" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+<text x="208" y="311" text-anchor="end" font-family="Inter,Arial" font-size="13" fill="#111">fast change</text>
+<rect x="220" y="292" width="620.00" height="25" fill="#137333"/>
+<text x="848.00" y="310" font-family="Inter,Arial" font-size="13" fill="#111">8/8</text>
+</svg>

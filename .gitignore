@@ -1,0 +1,31 @@
+# Secrets and local runtime state
+.env
+*.env
+!.env.example
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Python cache and test artifacts
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Deployment archives, generated extracts and temporary files
+deploy-muilap-prototype.tar.gz
+muilap_bench.zip
+MUILAP_Guard_report_v4.extracted.txt
+.impeccable/
+nul
+*.part
+
+# Local visual-verification captures
+prototype/design-checks/*.png
+prototype/design-checks/__pycache__/
+
+# Large downloadable dataset archive; the app can download/validate it on demand
+prototype/data/mimic-demo-2.2/mimic-iv-clinical-database-demo-2.2.zip
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

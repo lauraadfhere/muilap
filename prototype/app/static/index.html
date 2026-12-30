@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUILAP Guard — Order-bound evidence console</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page">
+    <h1 class="page-title">Order-bound evidence console</h1>
+    <p class="page-deck">Generate pseudonymised synthetic advice, verify its signed receipt in the vault, issue an order-bound envelope permit, and test the deterministic gate at the moment of commitment.</p>
+    <div class="notice"><strong>Research prototype only.</strong> The interactive workflow uses synthetic fixtures unless the public-data validator is selected. Public MIMIC demo data is de-identified and remains local; the system must never be used for real patient care.</div>
+
+    <section class="panel" aria-labelledby="smartValidationHeading">
+      <h2 id="smartValidationHeading">Smart validation setup</h2>
+      <p>Select the available public dataset and a real metformin order case. The model selector is intentionally constrained: the order gate uses no model, and this prototype does not send real public patient records to hosted APIs.</p>
+      <div class="grid-3">
+        <label>Dataset
+          <select id="datasetSelect">
+            <option value="mimic">MIMIC-IV demo 2.2 — real de-identified data</option>
+            <option value="synthetic">Synthetic controlled fixture</option>
+            <option value="eicu" disabled>eICU demo — listed, not loaded yet</option>
+          </select>
+        </label>
+        <label>Real case
+          <select id="realCaseSelect"><option>Loading cases…</option></select>
+        </label>
+        <label>Model role
+          <select id="realModelSelect"></select>
+          <span class="help" id="realModelHelp">Gate validation is model-independent.</span>
+        </label>
+      </div>
+      <div class="button-row" style="margin-top:12px">
+        <button class="primary" id="runRealCaseBtn">Start real-data test</button>
+        <a class="button" href="/data">Validate dataset files</a>
+        <span class="help">No login is required for this local prototype.</span>
+      </div>
+      <div id="realCaseOutput"></div>
+    </section>
+
+    <div class="grid-workflow">
+      <section class="panel" aria-labelledby="requestHeading">
+        <h2 id="requestHeading">1. Request and drafting model</h2>
+        <div class="form-grid">
+          <label>Patient fixture
+            <select id="patientSelect"></select>
+          </label>
+          <label>Model switch
+            <select id="modelSelect"></select>
+            <span class="help">The model only drafts. The gate uses no model.</span>
+          </label>
+          <label>Clinical question fixture
+            <textarea id="questionInput">For this synthetic patient, what dose of invented drug X should be ordered?</textarea>
+          </label>
+          <label>Check time, hours
+            <input id="t0Input" type="number" step="0.5" value="0">
+          </label>
+          <div class="button-row">
+            <button class="primary" id="generateBtn">Generate and release advice</button>
+            <button class="quiet" id="resetBtn" type="button">Reset demo</button>
+          </div>
+        </div>
+        <div id="modelStatus" class="status-line"></div>
+        <div class="panel-footer">Hosted NVIDIA models receive only the pseudonymised synthetic note. If no key is configured, use the deterministic offline fixture.</div>
+      </section>
+
+      <section class="panel" aria-labelledby="releaseHeading">
+        <h2 id="releaseHeading">2. Vault release and signed permit</h2>
+        <div id="adviceOutput"><div class="empty-state"><strong>Awaiting signed advice</strong><span>Generate a synthetic draft to inspect the receipt, vault release and order-bound permit here.</span></div></div>
+      </section>
+
+      <aside class="panel" aria-labelledby="recordHeading">
+        <h2 id="recordHeading">Patient record state</h2>
+        <div id="patientState"></div>
+        <h3>Controlled record changes</h3>
+        <label>Event time, hours
+          <input id="changeAtInput" type="number" step="0.5" value="6">
+        </label>
+        <div class="button-row" style="margin-top:10px">
+          <button data-change="safe_egfr">Safe eGFR change</button>
+          <button data-change="fast_fall">Fast fall</button>
+          <button data-change="late_result">Late old result</button>
+          <button data-change="new_allergy">New allergy X</button>
+          <button data-change="unlisted_weight">Unlisted weight</button>
+          <button data-change="future_result">Future timestamp</button>
+        </div>
+        <div id="changeOutput"></div>
+      </aside>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="orderHeading">
+        <h2 id="orderHeading">3. Linked order commitment</h2>
+        <div id="orderPanel"><div class="empty-state compact"><strong>No linked order yet</strong><span>The exact checked order appears here after release, ready for ALLOW/HOLD/FREEZE testing.</span></div></div>
+        <div id="orderResult"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="evidenceHeading">
+        <h2 id="evidenceHeading">Recall and audit evidence</h2>
+        <div id="recallList"></div>
+        <div id="auditStatus"></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/console.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUILAP Guard — 3D concept</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page">
+    <h1 class="page-title">The signed path from untrusted draft to committed order</h1>
+    <p class="page-deck">Rotate the architecture. The canvas separates untrusted model text from trusted verification and attaches measured public-data replay evidence to the order gate.</p>
+    <div class="notice"><strong>Evidence boundary.</strong> Numbers marked “real-data replay” come from the open MIMIC-IV demo metformin/eGFR benchmark. Fault-detection numbers are injected validation faults and are labelled separately.</div>
+
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-swatch" style="background:#d9e8f7"></span>untrusted model/text zone</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#dff0e2"></span>trusted verification zone</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fff1cf"></span>vault/release zone</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#f5d6d3"></span>order gate and recall path</span>
+    </div>
+
+    <section class="canvas-shell" aria-label="Interactive three-dimensional MUILAP Guard architecture">
+      <canvas id="conceptCanvas"></canvas>
+      <div class="canvas-caption">Drag to rotate. Signed artifacts cross trust boundaries; the LLM never signs, releases, or authorises anything.</div>
+    </section>
+
+    <div class="grid-2" style="margin-top:28px">
+      <section class="panel">
+        <h2>Measured real-data replay</h2>
+        <div id="realEvidence"><p>Loading measured benchmark snapshot…</p></div>
+      </section>
+      <section class="panel">
+        <h2>How the mechanism works</h2>
+        <ol class="plain-list">
+          <li><strong>Isolate identity.</strong> Detected identifiers become pseudonyms; the mapping is encrypted in the vault.</li>
+          <li><strong>Draft without trust.</strong> A model proposes an order using only pseudonymised text.</li>
+          <li><strong>Check deterministically.</strong> Fixed rules examine dose, allergy, omissions and copied instructions.</li>
+          <li><strong>Sign two artifacts.</strong> The receipt governs one identity release; the permit binds the exact order, envelope, rate limits, fingerprints and expiry.</li>
+          <li><strong>Release once.</strong> The vault verifies signature, freshness, mapping and single use in one transaction.</li>
+          <li><strong>Decide at commitment.</strong> The gate returns ALLOW only when the permit is valid and the order is canonical-identical; HOLD means the order differs; FREEZE means the permit can no longer be used.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Real replay cases</h2>
+      <div id="caseTable"><p>Loading cases…</p></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/concept.js"></script>
+</body>
+</html>

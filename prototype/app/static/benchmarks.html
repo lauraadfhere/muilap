@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUILAP Guard — Benchmark bench</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page">
+    <h1 class="page-title">Benchmark bench</h1>
+    <p class="page-deck">Run the validation families specified by the report. Natural real-data events, injected faults, synthetic oracle tests, model latency and audit evidence are kept separate.</p>
+    <div class="notice"><strong>Pass limits are prototype defaults.</strong> A clinically meaningful evaluation still needs independent case authors, clinician-approved rules and predefined acceptance thresholds.</div>
+
+    <div class="grid-3">
+      <section class="panel inset">
+        <h2>Real-data evidence</h2>
+        <p>Replay MIMIC-IV demo metformin prescriptions against eGFR timelines.</p>
+        <div class="button-row">
+          <button class="primary" data-run="mimic">Run real replay</button>
+          <button data-run="snapshot">Full snapshot</button>
+        </div>
+      </section>
+      <section class="panel inset">
+        <h2>Fault and oracle matrix</h2>
+        <p>Seeded synthetic faults test every gate branch and the theorem target.</p>
+        <div class="button-row">
+          <button data-run="scenarios">Scenario matrix</button>
+          <button data-run="oracle">Random oracle</button>
+          <button data-run="counterfactual">Dependency test</button>
+        </div>
+      </section>
+      <section class="panel inset">
+        <h2>System evidence</h2>
+        <p>Atomic single use, audit tamper detection and hosted model response measurements.</p>
+        <div class="button-row">
+          <button data-run="concurrency">Concurrency</button>
+          <button data-run="audit">Audit test</button>
+          <button data-run="models">Model comparison</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Benchmark result</h2>
+      <div id="benchmarkSummary"><p>Choose a benchmark. Results appear here with raw evidence underneath.</p></div>
+      <details open><summary>Raw machine-readable result</summary><pre id="benchmarkRaw">{}</pre></details>
+    </section>
+
+    <section class="panel">
+      <h2>Latest immutable snapshot</h2>
+      <div id="snapshotSummary"><p>Loading…</p></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/static/common.js"></script>
+  <script src="/static/benchmarks.js"></script>
+</body>
+</html>

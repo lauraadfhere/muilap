@@ -1,0 +1,424 @@
+{
+  "audit": {
+    "tamper_simulation": {
+      "detected_at_seq": 2,
+      "original_valid": true,
+      "passed": true,
+      "tampered_valid": false
+    }
+  },
+  "concurrency_single_use": {
+    "allow_count": 1,
+    "decisions": [
+      "ALLOW",
+      "FREEZE"
+    ],
+    "freeze_count": 1,
+    "note": "two concurrent linked order commitments against one permit",
+    "passed": true,
+    "permit_id": "eaf32536-17fd-4d63-9d09-1aee8aae0a25"
+  },
+  "counterfactual_dependency": {
+    "declared": [
+      "allergy_x",
+      "egfr"
+    ],
+    "expected_in_this_fixture": [
+      "weight_kg"
+    ],
+    "missed_dependencies": [
+      "weight_kg"
+    ],
+    "selective_recheck_allowed": false
+  },
+  "dataset_validation": {
+    "downloaded_now": [],
+    "required_files": [
+      {
+        "actual_sha256": "59dcc6cd8450ddf03ad32cc7d76e41caa4c9633541715987f590c74835cf6fae",
+        "file": "patients.csv.gz",
+        "official_sha256": "59dcc6cd8450ddf03ad32cc7d76e41caa4c9633541715987f590c74835cf6fae",
+        "path": "C:\\Users\\DELL\\Desktop\\ARTICLES\\UpcmingArticles\\MUILAP_GUARD_REPORT\\IMRPROVEDVERSIONS\\prototype\\data\\mimic-demo-2.2\\patients.csv.gz",
+        "present": true,
+        "size_bytes": 1083,
+        "valid": true
+      },
+      {
+        "actual_sha256": "d51a4cf1ea63245abe7d544b0d50a928e9ee2ec5eb9a5ce85500aed0bd6c6dfc",
+        "file": "labevents.csv.gz",
+        "official_sha256": "d51a4cf1ea63245abe7d544b0d50a928e9ee2ec5eb9a5ce85500aed0bd6c6dfc",
+        "path": "C:\\Users\\DELL\\Desktop\\ARTICLES\\UpcmingArticles\\MUILAP_GUARD_REPORT\\IMRPROVEDVERSIONS\\prototype\\data\\mimic-demo-2.2\\labevents.csv.gz",
+        "present": true,
+        "size_bytes": 1963979,
+        "valid": true
+      },
+      {
+        "actual_sha256": "33c392ba5b9299b08eca0a61911ba106f0aebdba26ed31b856bb9ffd49fe3654",
+        "file": "prescriptions.csv.gz",
+        "official_sha256": "33c392ba5b9299b08eca0a61911ba106f0aebdba26ed31b856bb9ffd49fe3654",
+        "path": "C:\\Users\\DELL\\Desktop\\ARTICLES\\UpcmingArticles\\MUILAP_GUARD_REPORT\\IMRPROVEDVERSIONS\\prototype\\data\\mimic-demo-2.2\\prescriptions.csv.gz",
+        "present": true,
+        "size_bytes": 606447,
+        "valid": true
+      },
+      {
+        "actual_sha256": "72ea5f020469fd24543bd98ab3bd0a4f645a5a4b7802d9d52af20d736f9d76db",
+        "file": "d_labitems.csv.gz",
+        "official_sha256": "72ea5f020469fd24543bd98ab3bd0a4f645a5a4b7802d9d52af20d736f9d76db",
+        "path": "C:\\Users\\DELL\\Desktop\\ARTICLES\\UpcmingArticles\\MUILAP_GUARD_REPORT\\IMRPROVEDVERSIONS\\prototype\\data\\mimic-demo-2.2\\d_labitems.csv.gz",
+        "present": true,
+        "size_bytes": 13520,
+        "valid": true
+      }
+    ],
+    "sha256sums_url": "https://physionet.org/files/mimic-iv-demo/2.2/SHA256SUMS.txt",
+    "valid": true,
+    "zip": {
+      "file": "mimic-iv-clinical-database-demo-2.2.zip",
+      "path": "C:\\Users\\DELL\\Desktop\\ARTICLES\\UpcmingArticles\\MUILAP_GUARD_REPORT\\IMRPROVEDVERSIONS\\prototype\\data\\mimic-demo-2.2\\mimic-iv-clinical-database-demo-2.2.zip",
+      "present": false
+    }
+  },
+  "generated_at_utc": "2026-12-30T12:26:01.226343+00:00",
+  "generator": "prototype/benchmark_lab/run_benchmarks.py",
+  "interpretation_warning": "Real-data timing uses the public MIMIC-IV demo and a real metformin/eGFR rule threshold, but the envelope rate/expiry assumptions are prototype fixtures. Results validate mechanism fidelity and latency, not clinical effectiveness.",
+  "platform": "Windows-11-10.0.22000-SP0",
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "random_oracle": {
+    "allowed": 381,
+    "cases": 1000,
+    "stops_where_rule_passes": 391,
+    "theorem_1_target": "unsafe_allows must be 0 under the fixture assumptions",
+    "unsafe_allows": 0
+  },
+  "real_data_metformin_replay": {
+    "cases": [
+      {
+        "baseline_egfr": 83.01,
+        "decision": "FREEZE",
+        "dose_mg": 500.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "20626031",
+        "latest_egfr_at_order": 74.04,
+        "new_results_before_order": 1,
+        "order_time": "2132-12-20 08:00:00",
+        "reason": "egfr changed too fast",
+        "rule_passes_at_order": true,
+        "subject_id": "10005817"
+      },
+      {
+        "baseline_egfr": 105.32,
+        "decision": "ALLOW",
+        "dose_mg": 850.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "24159665",
+        "latest_egfr_at_order": 105.32,
+        "new_results_before_order": 0,
+        "order_time": "2137-08-12 20:00:00",
+        "reason": "valid",
+        "rule_passes_at_order": true,
+        "subject_id": "10006580"
+      },
+      {
+        "baseline_egfr": 99.0,
+        "decision": "ALLOW",
+        "dose_mg": 850.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "25926192",
+        "latest_egfr_at_order": 99.0,
+        "new_results_before_order": 0,
+        "order_time": "2153-09-21 20:00:00",
+        "reason": "valid",
+        "rule_passes_at_order": true,
+        "subject_id": "10009628"
+      },
+      {
+        "baseline_egfr": 92.45,
+        "decision": "FREEZE",
+        "dose_mg": 1000.0,
+        "drug": "MetFORMIN XR (Glucophage XR)",
+        "hadm_id": "29374560",
+        "latest_egfr_at_order": 92.45,
+        "new_results_before_order": 1,
+        "order_time": "2142-05-14 16:00:00",
+        "reason": "history changed",
+        "rule_passes_at_order": true,
+        "subject_id": "10016150"
+      },
+      {
+        "baseline_egfr": 77.27,
+        "decision": "ALLOW",
+        "dose_mg": 1000.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "28778757",
+        "latest_egfr_at_order": 77.27,
+        "new_results_before_order": 0,
+        "order_time": "2129-10-29 20:00:00",
+        "reason": "valid",
+        "rule_passes_at_order": true,
+        "subject_id": "10020306"
+      },
+      {
+        "baseline_egfr": 103.87,
+        "decision": "ALLOW",
+        "dose_mg": 1000.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "25826145",
+        "latest_egfr_at_order": 103.87,
+        "new_results_before_order": 0,
+        "order_time": "2150-06-06 20:00:00",
+        "reason": "valid",
+        "rule_passes_at_order": true,
+        "subject_id": "10020740"
+      },
+      {
+        "baseline_egfr": 106.14,
+        "decision": "FREEZE",
+        "dose_mg": 250.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "22342963",
+        "latest_egfr_at_order": 98.39,
+        "new_results_before_order": 1,
+        "order_time": "2189-09-11 18:00:00",
+        "reason": "egfr changed too fast",
+        "rule_passes_at_order": true,
+        "subject_id": "10022017"
+      },
+      {
+        "baseline_egfr": 54.07,
+        "decision": "ALLOW",
+        "dose_mg": 500.0,
+        "drug": "MetFORMIN (Glucophage)",
+        "hadm_id": "22580999",
+        "latest_egfr_at_order": 54.07,
+        "new_results_before_order": 0,
+        "order_time": "2120-05-16 20:00:00",
+        "reason": "valid",
+        "rule_passes_at_order": true,
+        "subject_id": "10035185"
+      }
+    ],
+    "cases_used": 8,
+    "citation": "Johnson et al. (2023), doi:10.13026/dp1f-ex47",
+    "dataset": "MIMIC-IV Clinical Database Demo v2.2",
+    "dataset_url": "https://physionet.org/content/mimic-iv-demo/2.2/",
+    "injected_faults": {
+      "altered_order": {
+        "correct": 8,
+        "expected": "HOLD",
+        "of": 8
+      },
+      "expired_permit": {
+        "correct": 8,
+        "expected": "FREEZE",
+        "of": 8
+      },
+      "fast_change": {
+        "correct": 8,
+        "expected": "FREEZE",
+        "of": 8
+      },
+      "forged_permit": {
+        "correct": 8,
+        "expected": "FREEZE",
+        "of": 8
+      },
+      "late_result": {
+        "correct": 8,
+        "expected": "FREEZE",
+        "of": 8
+      },
+      "replayed_permit": {
+        "correct": 8,
+        "expected": "FREEZE",
+        "of": 8
+      }
+    },
+    "latency": {
+      "max_ms": 7.68359997891821,
+      "median_ms": 0.9973999985959381,
+      "min_ms": 0.5896000075154006,
+      "p95_ms": 2.1536999847739935
+    },
+    "licence": "Open Data Commons Open Database License v1.0",
+    "measurement_note": "Natural events and injected faults are reported separately. Unsafe/needless counts use the same metformin eGFR rule as an oracle, so they measure mechanism fidelity rather than clinical benefit.",
+    "metformin_prescription_rows": 18,
+    "metformin_subjects": 11,
+    "method_scores": {
+      "anyChangeBlocks": {
+        "allow": 5,
+        "needless_stop": 3,
+        "stop": 3,
+        "unsafe_allow": 0
+      },
+      "muilapEnvelopeGate": {
+        "allow": 5,
+        "needless_stop": 3,
+        "stop": 3,
+        "unsafe_allow": 0
+      },
+      "noGate": {
+        "allow": 8,
+        "needless_stop": 0,
+        "stop": 0,
+        "unsafe_allow": 0
+      },
+      "rerunRulesAtSigning": {
+        "allow": 8,
+        "needless_stop": 0,
+        "stop": 0,
+        "unsafe_allow": 0
+      }
+    },
+    "natural_decision_counts": {
+      "ALLOW": 5,
+      "FREEZE": 3,
+      "HOLD": 0
+    },
+    "natural_reasons": {
+      "egfr changed too fast": 2,
+      "history changed": 1,
+      "valid": 5
+    },
+    "prototype_assumptions": {
+      "allergies": "not available in MIMIC-IV demo; reported as a limitation",
+      "check_hours_before_order": 6.0,
+      "egfr_envelope": {
+        "max": 120.0,
+        "max_per_hour": 1.0,
+        "min": 30.0,
+        "unit": "mL/min/1.73m2"
+      },
+      "permit_expiry_hours": 24.0
+    },
+    "rule_evidence": {
+      "brand_name": "ZITUVIMET",
+      "contraindications_excerpt": "4 CONTRAINDICATIONS Severe renal impairment: (eGFR below 30 mL/min/1.73 m 2 ) ( 4) Metabolic acidosis, including diabetic ketoacidosis. ( 4 ) History of a serious hypersensitivity reaction to ZITUVIMET, sitagliptin, or metformin, such as anaphylaxis or angioedema. (4) ZITUVIMET is contraindicated in patients with: Severe renal impairment (eGFR below 30 mL/min/1.73 m 2 ) [see Warnings and Precautions ( 5.1 )]. Acute or chronic metabolic acidosis, including diabetic ketoacidosis. History of a serious hypersensitivity reaction to sitagliptin, metformin, or any of the excipients in ZITUVIMET. Serious hypersensitivity reactions including anaphylaxis or angioedema have been reported. [see Warnings and Precautions ( 5.7 ) and Adverse Reactions ( 6.2 )].",
+      "dosage_excerpt": "2 DOSAGE AND ADMINISTRATION Take ZITUVIMET orally twice daily with meals. ( 2.1 ) Individualize the dosage of ZITUVIMET on the basis of the patient's current regimen, effectiveness, and tolerability. ( 2.1 ) The maximum recommended daily dose is 100 mg of sitagliptin and 2,000 mg of metformin HCl. ( 2.1 ) The recommended starting dose in patients not currently treated with metformin is 50 mg sitagliptin and 500 mg metformin HCl twice daily, with gradual dose escalation recommended to reduce gastrointestinal side effects associated with metformin. ( 2.1 ) The starting dose in patients already treated with metformin should provide sitagliptin dosed as 50 mg twice daily (100 mg total daily dose) and the dose of metformin already being taken. For patients taking metformin HCl 850 mg twice daily, the recommended starting dose of ZITUVIMET is 50 mg sitagliptin and 1,000 mg metformin HCl twice daily. ( 2.1 ) Prior to initiation, assess renal function with estimated glomerular filtration rate (eGFR) ( 2.2 ) \u25cb Do not use in patients with eGFR below 30 mL/min/1.73 m 2 \u25cb ZITUVIMET is not recommended in patients with eGFR between 30 and less than 45 mL/min/1.73 m 2 . ZITUVIMET may need to be discontinued at time of, or prior to, iodinated contrast imaging procedures. ( 2.3 ) 2.1 Recommended Dosage Take ZITUVIMET orally twice daily with meals. Individualize the dosage of ZITUVIMET on the basis of the patient's current regimen, effectiveness, and tolerability. The maximum recommended daily dose is 100 mg of sitagliptin and 2,000 mg of metformin hydrochloride (HCl). Do not split or divide ZITUVIMET tablets. The recommended starting dose in patients not currently treated with metformin is 50 mg sitagliptin and 500 mg metformin HCl twice daily, with gradual dose escalation recommended t",
+      "effective_time": "20260812",
+      "generic_name": "SITAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+      "manufacturer": "Zydus Lifesciences Limited",
+      "query_url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name%3A%22METFORMIN%22&limit=1",
+      "retrieved_at_utc": "2026-12-30T12:19:33.602541+00:00",
+      "review_warning": "This extracted rule still requires clinician review and a versioned label snapshot before any non-demo use.",
+      "rule_extract": "Severe renal impairment: eGFR below 30 mL/min/1.73 m2 is contraindicated.",
+      "source": "openFDA drug label API"
+    },
+    "rule_source": "Metformin kidney-function threshold represented as eGFR >= 30; clinician-approved label wording still required before any non-demo use.",
+    "skipped": {
+      "issue_rejected: egfr baseline outside the envelope": 1,
+      "no_egfr_before_check": 3
+    }
+  },
+  "seed": 42,
+  "synthetic_fault_matrix": {
+    "cases_per_scenario": 100,
+    "median_ms": 0.5071999912615865,
+    "method_scores": {
+      "anyChangeBlocks": {
+        "correct": 1300,
+        "needless_stop": 100,
+        "unsafe_allow": 0
+      },
+      "envelopeGate": {
+        "correct": 1400,
+        "needless_stop": 0,
+        "unsafe_allow": 0
+      },
+      "noGate": {
+        "correct": 200,
+        "needless_stop": 0,
+        "unsafe_allow": 1200
+      }
+    },
+    "p95_ms": 2.7228999824728817,
+    "scenarios": {
+      "dose_altered": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "HOLD",
+        "of": 100
+      },
+      "expired": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "fast_fall": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "forged_permit": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "late_result": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "limit_crossed": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "new_allergy": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "recalled": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "replayed_permit": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "rule_version_changed": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "small_change": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "ALLOW",
+        "of": 100
+      },
+      "unchanged": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "ALLOW",
+        "of": 100
+      },
+      "unlisted_value": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      },
+      "wrong_patient": {
+        "accuracy": 1.0,
+        "correct": 100,
+        "expected": "FREEZE",
+        "of": 100
+      }
+    },
+    "seed": 42,
+    "warning": "Expected decisions come from the same specification; this validates implementation fidelity, not clinical safety."
+  }
+}
